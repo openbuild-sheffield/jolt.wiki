@@ -138,6 +138,38 @@ Basic server details for setting up the [Perfect Server](http://perfect.org/docs
 
 ### Security
 
+Provided by [CryptoSwift](https://github.com/krzyzanowskim/CryptoSwift) and [JSONWebToken](https://github.com/kylef/JSONWebToken.swift) with helper methods in the framework.
+
+```
+    <key>security</key>
+    <dict>
+        <key>salt</key>
+        <string>Random String</string>
+        <key>key</key>
+        <string>Random String</string>
+        <key>iv</key>
+        <string>Random String</string>
+        <key>secret</key>
+        <string>Random String</string>
+        <key>issuer</key>
+        <string>JWT Issuer</string>
+        <key>time</key>
+        <integer>Length of time is seconds the token is valid for</integer>
+        <key>audience</key>
+        <string>defaultAudience</string>
+        <key>The default audience for tokens</key>
+        <key>claims</key>
+        <dict>
+            <key>description</key>
+            <string>Dictionary of default claims for token</string>
+            <key>fu</key>
+            <string>bar</string>
+            <key>bob</key>
+            <string>baz</string>
+        </dict>
+    </dict>
+```
+
 ### Data Connections
 
 ### Route Modules
