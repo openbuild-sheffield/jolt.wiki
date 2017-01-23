@@ -82,6 +82,55 @@ public class RequestDemoTest: OpenbuildExtensionPerfect.RequestProtocol {
 
 }
 
+//Closure for handling a valid request
+//By convention is named handlerRoute + ModuleName + RouteDescription
+public let handlerRouteDemoTest = { (request: HTTPRequest, response: HTTPResponse) in
+    
+    //Get the response handler or return
+    guard let handlerResponse = RouteRegistry.getHandlerResponse(
+        uri: request.path.lowercased(),
+        method: request.method,
+        response: response
+    ) else {
+        return
+    }
+
+    do {
+        
+        //Set vars based on validated user input
+        let animal = request.validatedRequestData?.validated["animal"] as! String
+        let name = request.validatedRequestData?.validated["name"] as! String
+        
+        //We only know about cats...
+        if animal != "cat" {
+
+            handlerResponse.complete(
+                status: 404,
+                model: ResponseModel404(uri: request.uri, method: request.method.description)
+            )
+
+            return
+
+        }
+        
+        handlerResponse.complete(
+            status: 200,
+            model: ModelAnimal200Entity(animal: animal, name: name)
+        )
+
+    } catch {
+
+        handlerResponse.complete(
+            status: 500,
+            model: ResponseModel500Messages(messages: [
+                "message": "Failed to generate a successful response."
+            ])
+        )
+
+    }
+
+}
+
 //Class to register the request and define allowed responses
 public class RouteDemoTest: OpenbuildRouteRegistry.FactoryRoute {
 
