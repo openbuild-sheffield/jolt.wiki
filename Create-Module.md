@@ -88,10 +88,15 @@ public class RouteDemoTest: OpenbuildRouteRegistry.FactoryRoute {
     override public func route() -> NamedRoute? {
 
         let handlerResponse = ResponseDefined()
+        
+        // See documentation on response entities for details
         handlerResponse.register(status: 200, model: "RouteDemo.ModelAnimal200Entity")
+        
+        // Register not found and server error responses
         handlerResponse.register(status: 404)
         handlerResponse.register(status: 500)
 
+        // Set the method, uri (this on includes variable animal) and handlers
         return NamedRoute(
             handlerRequest: RequestDemoTest(
                 method: "post",
