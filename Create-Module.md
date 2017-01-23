@@ -33,8 +33,17 @@ Each file should contain the following:
 Simple example:
 
 ```
+//File: Sources/RouteDemo/route.DemoTest.swift
 
-public class RequestAuthLogin: OpenbuildExtensionPerfect.RequestProtocol {
+import Foundation
+import PerfectLib
+import PerfectHTTP
+import OpenbuildExtensionCore
+import OpenbuildExtensionPerfect
+import OpenbuildRouteRegistry
+import OpenbuildSingleton
+
+public class RequestDemoTest: OpenbuildExtensionPerfect.RequestProtocol {
 
     //Boiler plate
     public var method: String
