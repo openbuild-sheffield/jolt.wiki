@@ -43,6 +43,8 @@ import OpenbuildExtensionPerfect
 import OpenbuildRouteRegistry
 import OpenbuildSingleton
 
+//Class to document and validate the request 
+//By convention is named Request + ModuleName + RouteDescription
 public class RequestDemoTest: OpenbuildExtensionPerfect.RequestProtocol {
 
     //Boiler plate
@@ -80,5 +82,27 @@ public class RequestDemoTest: OpenbuildExtensionPerfect.RequestProtocol {
 
 }
 
+//Class to register the request and define allowed responses
+public class RouteDemoTest: OpenbuildRouteRegistry.FactoryRoute {
+
+    override public func route() -> NamedRoute? {
+
+        let handlerResponse = ResponseDefined()
+        handlerResponse.register(status: 200, model: "RouteDemo.ModelAnimal200Entity")
+        handlerResponse.register(status: 404)
+        handlerResponse.register(status: 500)
+
+        return NamedRoute(
+            handlerRequest: RequestDemoTest(
+                method: "post",
+                uri: "/api/demo/{animal}"
+            ),
+            handlerResponse: handlerResponse,
+            handlerRoute: handlerRouteDemoTest
+        )
+
+    }
+
+}
 
 ```
