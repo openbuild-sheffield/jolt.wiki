@@ -20,3 +20,56 @@ Each module requires an Info.plist file with the following as a minimum:
 </dict>
 </plist>
 ```
+
+## Create a route file
+
+By convention route files are prefixed with "route."  e.g. route.Test.swift
+
+Each file should contain the following:
+* a class that extends OpenbuildExtensionPerfect.RequestProtocol, this validates the request and handles documentation
+* a closure that handles a validated request and sets a response
+* a class that extends OpenbuildRouteRegistry.FactoryRoute, this defines the responses that are allowed, sets the method and URI and handlers
+
+Simple example:
+
+```
+
+public class RequestAuthLogin: OpenbuildExtensionPerfect.RequestProtocol {
+
+    //Boiler plate
+    public var method: String
+    
+    //Boiler plate
+    public var uri: String
+    
+    //The description used this the documentation
+    public var description: String = "Test developer module"
+    
+    //Bolier plate
+    public var validation: OpenbuildExtensionPerfect.RequestValidation
+
+    //Need to be defined
+    public init(method: String, uri: String){
+
+        //Set the method
+        self.method = method
+        
+        //Set the uri
+        self.uri = uri
+        
+        //Set the request validator
+        self.validation = OpenbuildExtensionPerfect.RequestValidation()
+
+        //Validators are optional, but you should write / use them!
+        //See documentation on validators
+        self.validation.addValidators(validators: [
+            ValidateUriAnimal,
+            ValidateBodyName
+        ])
+
+    }
+
+}
+
+
+```
