@@ -160,3 +160,15 @@ public class RouteDemoTest: OpenbuildRouteRegistry.FactoryRoute {
 }
 
 ```
+
+## Load the module in the application
+
+In the main config file (config.plist) add the module to the routeModules section:
+
+```
+    <key>routeModules</key>
+    <array>
+        ...
+        <string>./Sources/RouteDemo/Info.plist</string>
+    </array>
+```
