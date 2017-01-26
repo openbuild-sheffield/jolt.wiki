@@ -7,10 +7,14 @@ Your response entities should include an extension implementing CustomReflectabl
 # Provided Entities
 
 ## ResponseModel200Entities
+
 File: model.ResponseModel200Entities.swift
+
 Should be extended: Yes
-Use case: Successful response, list of entities
-Example:
+
+Use case: Successful response for a list of entities
+
+Example code:
 
 ```
 import OpenbuildExtensionPerfect
@@ -69,6 +73,31 @@ extension ModelRole200Entities: CustomReflectable {
         )
     }
 
+}
+```
+
+Example json response:
+
+```
+{
+  "entities": {
+    "roles": [
+      {
+        "role": "Admin",
+        "_jsonobjid": "Auth.Role",
+        "role_id": 1
+      },
+      {
+        "role": "Editor",
+        "_jsonobjid": "Auth.Role",
+        "role_id": 2
+      }
+    ],
+    "_jsonobjid": "Auth.Roles"
+  },
+  "_jsonobjid": "responseModel200Entities",
+  "message": "Successfully fetched the entities.",
+  "error": false
 }
 ```
 
