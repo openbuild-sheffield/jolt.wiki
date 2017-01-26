@@ -107,7 +107,7 @@ File: model.ResponseModel200Entity.swift
 
 Should be extended: Yes
 
-Use case: Successful response an entity
+Use case: Successful response for an entity
 
 Example code:
 
