@@ -173,3 +173,14 @@ Provided by [CryptoSwift](https://github.com/krzyzanowskim/CryptoSwift) and [JSO
 ### Data Connections
 
 ### Route Modules
+
+Each module you want to load into the application requires configuration file, by convention this is called Info.plist
+
+```
+    <key>routeModules</key>
+    <array>
+        <string>./Sources/RouteAuth/Info.plist</string>
+        <string>./Sources/RouteCMS/Info.plist</string>
+        <string>./Sources/RouteStencil/Info.plist</string>
+    </array>
+```
