@@ -2,12 +2,75 @@ The framework includes various response entities, in Sources/OpenbuildExtensionP
 
 # Documentation 
 
-Your response entities should include an extension implementing CustomReflectable stating what properties should be defined for documentation.
+Your response entities should include an extension implementing CustomReflectable stating what properties should be defined for documentation, they should also implement OpenbuildExtensionPerfect/DocumentationProtocol that currently defines static func describeRAML()
 
 # Provided Entities
 
 ## ResponseModel200Entities
 File: model.ResponseModel200Entities.swift
+Should be extended: Yes
+Use case: Successful response, list of entities
+Example:
+
+```
+import OpenbuildExtensionPerfect
+
+public class ModelRole200Entities: ResponseModel200Entities, DocumentationProtocol {
+    
+    //Used for documentation 
+    public var descriptions = [
+        "error": "An error has occurred, will always be false",
+        "message": "Will always be 'Successfully fetched the entities.'",
+        "entities": "Object describing the roles."
+    ]
+
+    public init(entities: ModelRoles) {
+        super.init(entities: entities)
+    }
+
+    public static func describeRAML() -> [String] {
+        
+        //Get docs from cache or generate cache and return
+        if let docs = ResponseDocumentation.getRAML(key: "RouteAuth.ModelRole200Entities") {
+
+            return docs
+
+        } else {
+
+            let entities = ModelRoles()
+            entities.addRole(ModelRole(role_id: 1, role: "RoleExample"))
+            entities.addRole(ModelRole(role_id: 2, role: "RoleAnotherExample"))
+
+            let model = ModelRole200Entities(entities: entities)
+            let aMirror = Mirror(reflecting: model)
+            let docs = ResponseDocumentation.genRAML(mirror: aMirror, descriptions: model.descriptions)
+
+            ResponseDocumentation.setRAML(key: "RouteAuth.ModelRole200Entities", lines: docs)
+
+            return docs
+
+        }
+
+    }
+
+}
+
+extension ModelRole200Entities: CustomReflectable {
+
+    open var customMirror: Mirror {
+        return Mirror(
+            self,
+            children: [
+                "error": self.error,
+                "message": self.message,
+                "entities": self.entities
+            ],
+            displayStyle: Mirror.DisplayStyle.class
+        )
+    }
+
+}
+```
 
 ## ResponseModel200Entity
 File: model.ResponseModel200Entity.swift
