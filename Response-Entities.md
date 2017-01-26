@@ -102,7 +102,86 @@ Example json response:
 ```
 
 ## ResponseModel200Entity
+
 File: model.ResponseModel200Entity.swift
+
+Should be extended: Yes
+
+Use case: Successful response an entity
+
+Example code:
+
+```
+import OpenbuildExtensionPerfect
+
+public class ModelRole200Entity: ResponseModel200Entity, DocumentationProtocol {
+    
+    //Used for documentation 
+    public var descriptions = [
+        "error": "An error has occurred, will always be false",
+        "message": "Will always be 'Successfully created/fetched the entity.'",
+        "entity": "Object describing the role."
+    ]
+
+    public init(entity: ModelRole) {
+        super.init(entity: entity)
+    }
+
+    public static func describeRAML() -> [String] {
+        
+        //Get docs from cache or generate cache and return
+        if let docs = ResponseDocumentation.getRAML(key: "RouteAuth.ModelRole200Entity") {
+
+            return docs
+
+        } else {
+
+            let entity = ModelRole(role_id: 1, role: "RoleExample")
+            let model = ModelRole200Entity(entity: entity)
+            let aMirror = Mirror(reflecting: model)
+            let docs = ResponseDocumentation.genRAML(mirror: aMirror, descriptions: model.descriptions)
+
+            ResponseDocumentation.setRAML(key: "RouteAuth.ModelRole200Entity", lines: docs)
+
+            return docs
+
+        }
+
+    }
+
+}
+
+extension ModelRole200Entity: CustomReflectable {
+
+    open var customMirror: Mirror {
+        return Mirror(
+            self,
+            children: [
+                "error": self.error,
+                "message": self.message,
+                "entity": self.entity
+            ],
+            displayStyle: Mirror.DisplayStyle.class
+        )
+    }
+
+}
+```
+
+Example json response:
+
+```
+{
+  "_jsonobjid": "responseModel200Entity",
+  "message": "Successfully created/fetched the entity.",
+  "entity": {
+    "role": "Admin",
+    "_jsonobjid": "Auth.Role",
+    "role_id": 1
+  },
+  "error": false
+}
+```
 
 ## ResponseModel200EntityDeleted
 File: model.ResponseModel200EntityDeleted.swift
