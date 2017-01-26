@@ -21,6 +21,33 @@ Each module requires an Info.plist file with the following as a minimum:
 </plist>
 ```
 
+### Optional - Installer
+
+Optional installer class is run when the application is started, can handle installing upgrading tables and other tasks.
+
+```
+    <key>Install</key>
+    <string>RouteAuth.Installer</string>
+```
+
+Docs to follow...
+
+### Optional - Data Connection
+
+Data connection for the module to use...
+
+```
+    <key>DataConnection</key>
+    <dict>
+        <key>Type</key>
+        <string>mysql</string>
+        <key>Connection</key>
+        <string>local</string>
+    </dict>
+```
+
+Docs to follow...
+
 ## Create a route file
 
 By convention route files are prefixed with "route."  e.g. route.Test.swift
