@@ -3,3 +3,5 @@
 * [Guide to creating a module](/openbuild-sheffield/jolt/wiki/Create-Module)
  * [Validation](/openbuild-sheffield/jolt/wiki/Validation)
  * [Response Entities](/openbuild-sheffield/jolt/wiki/Response-Entities)
+  * [200Entities](/openbuild-sheffield/jolt/wiki/Response-Entities#responsemodel200entities)
+  * [200Entity](/openbuild-sheffield/jolt/wiki/Response-Entities#responsemodel200entity)
