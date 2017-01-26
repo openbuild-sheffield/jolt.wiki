@@ -174,7 +174,7 @@ Provided by [CryptoSwift](https://github.com/krzyzanowskim/CryptoSwift) and [JSO
 
 ### Route Modules
 
-Each module you want to load into the application requires configuration file, by convention this is called Info.plist
+Each module you want to load into the application requires configuration file, by convention this is called Info.plist, see [Info.plist](/openbuild-sheffield/jolt/wiki/Create-Module#infoplist) in [Guide to creating a module](/openbuild-sheffield/jolt/wiki/Create-Module).
 
 ```
     <key>routeModules</key>
